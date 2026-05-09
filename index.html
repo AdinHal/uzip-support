@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Support — Uzip.</title>
+  <style>
+    :root {
+      --bg:      #DDE6F8;
+      --surface: #EEF3FC;
+      --primary: #1C2647;
+      --muted:   #5A6A8A;
+      --border:  #C5D0E8;
+      --white:   #FFFFFF;
+      --accent:  #3A5BA0;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Header ── */
+    header {
+      background: var(--primary);
+      text-align: center;
+      padding: 56px 24px 52px;
+    }
+    .logo-wrap {
+      display: inline-block;
+      width: 90px;
+      height: 90px;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.35);
+      margin-bottom: 20px;
+    }
+    .logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    header h1 {
+      color: var(--white);
+      font-size: 2.6rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+    header p {
+      color: var(--white);
+      margin-top: 8px;
+      font-size: 1rem;
+      opacity: 0.55;
+    }
+
+    /* ── Main ── */
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    /* ── Contact strip ── */
+    .contact-strip {
+      background: var(--primary);
+      color: var(--white);
+      border-radius: 16px;
+      padding: 28px 36px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 36px;
+      box-shadow: 0 4px 20px rgba(28,38,71,0.18);
+    }
+    .contact-strip .icon {
+      font-size: 2rem;
+      flex-shrink: 0;
+    }
+    .contact-strip h2 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .contact-strip p {
+      font-size: 0.9rem;
+      opacity: 0.7;
+      margin-bottom: 10px;
+    }
+    .contact-strip a.btn {
+      display: inline-block;
+      background: var(--bg);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 9px 20px;
+      border-radius: 100px;
+      text-decoration: none;
+      transition: opacity 0.15s;
+    }
+    .contact-strip a.btn:hover { opacity: 0.85; }
+
+    /* ── Section label ── */
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    /* ── FAQ ── */
+    .faq-list { display: grid; gap: 12px; margin-bottom: 48px; }
+
+    details {
+      background: var(--white);
+      border-radius: 14px;
+      box-shadow: 0 2px 12px rgba(28,38,71,0.06);
+      overflow: hidden;
+      transition: box-shadow 0.2s;
+    }
+    details[open] {
+      box-shadow: 0 4px 20px rgba(28,38,71,0.1);
+    }
+
+    summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 24px;
+      font-weight: 600;
+      font-size: 0.97rem;
+      cursor: pointer;
+      list-style: none;
+      user-select: none;
+      color: var(--primary);
+    }
+    summary::-webkit-details-marker { display: none; }
+
+    .chevron {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.2s, transform 0.25s;
+    }
+    .chevron svg {
+      width: 10px;
+      height: 10px;
+      stroke: var(--muted);
+      stroke-width: 2.5;
+      fill: none;
+      transition: transform 0.25s;
+    }
+    details[open] .chevron {
+      background: var(--primary);
+    }
+    details[open] .chevron svg {
+      stroke: var(--white);
+      transform: rotate(180deg);
+    }
+
+    .faq-body {
+      padding: 0 24px 20px;
+      font-size: 0.93rem;
+      color: var(--muted);
+      line-height: 1.75;
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+    }
+    .faq-body p { margin-bottom: 10px; }
+    .faq-body p:last-child { margin-bottom: 0; }
+    .faq-body strong { color: var(--primary); }
+    .faq-body ul { padding-left: 20px; margin-top: 8px; }
+    .faq-body li { margin-bottom: 5px; }
+    .faq-body a { color: var(--accent); font-weight: 600; }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 32px 24px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 600px) {
+      header { padding: 40px 20px 36px; }
+      header h1 { font-size: 2rem; }
+      .logo-wrap { width: 72px; height: 72px; border-radius: 18px; }
+      .contact-strip { flex-direction: column; text-align: center; padding: 24px 20px; }
+      summary { padding: 16px 18px; }
+      .faq-body { padding: 0 18px 16px; padding-top: 14px; }
+      main { padding: 32px 16px 60px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo-wrap">
+    <img src="uzip_logo.jpg" alt="Uzip logo" />
+  </div>
+  <h1>Uzip.</h1>
+  <p>Support &amp; Help Center</p>
+</header>
+
+<main>
+
+  <!-- Contact -->
+  <div class="contact-strip">
+    <div class="icon">✉️</div>
+    <div>
+      <h2>Need personal help?</h2>
+      <p>Can't find the answer below? Send us an email and we'll get back to you.</p>
+      <a class="btn" href="mailto:support@dotspdf.com">Contact Support</a>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <p class="section-label">Frequently Asked Questions</p>
+  <div class="faq-list">
+
+    <details>
+      <summary>
+        What file formats does Uzip support?
+        <span class="chevron"><svg viewBox="0 0 10 6"><polyline points="1,1 5,5 9,1"/></svg></span>
+      </summary>
+      <div class="faq-body">
+        <p>Uzip can <strong>extract</strong> ZIP, RAR, and 7Z archives. It can <strong>create</strong> ZIP archives from any files or folders on your device. You can also convert RAR archives directly to ZIP with a single tap.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>
+        How do I compress files or folders?
+        <span class="chevron"><svg viewBox="0 0 10 6"><polyline points="1,1 5,5 9,1"/></svg></span>
+      </summary>
+      <div class="faq-body">
+        <p>Long-press any file or folder to reveal the action menu, then tap <strong>Compress</strong>. You'll be asked to name the archive before compression begins.</p>
+        <p>To compress multiple items at once, tap <strong>Select</strong> in the top-right corner, choose your files, then tap <strong>Compress</strong> from the bottom action bar.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>
+        How do I extract a ZIP, RAR, or 7Z archive?
+        <span class="chevron"><svg viewBox="0 0 10 6"><polyline points="1,1 5,5 9,1"/></svg></span>
+      </summary>
+      <div class="faq-body">
+        <p>Tap any archive file in the file browser. Uzip will show you a preview of the contents. Tap <strong>Extract</strong> to unpack everything into the current folder, or long-press to open the action menu for more options.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>
+        Can I import photos or videos from my camera roll?
+        <span class="chevron"><svg viewBox="0 0 10 6"><polyline points="1,1 5,5 9,1"/></svg></span>
+      </summary>
+      <div class="faq-body">
+        <p>Yes. Tap the <strong>+</strong> button and choose <strong>Import from Photos</strong>. Uzip will ask for photo library access the first time. You can select multiple photos or videos and they'll be copied into your current folder, ready to compress or share.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>
+        How do I capture a file directly with my camera?
+        <span class="chevron"><svg viewBox="0 0 10 6"><polyline points="1,1 5,5 9,1"/></svg></span>
+      </summary>
+      <div class="faq-body">
+        <p>Tap the <strong>+</strong> button and choose <strong>Camera</strong>. Uzip will ask for camera permission the first time. After capturing a photo or video, it is saved directly into your current folder.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>
+        How do I share an archive?
+        <span class="chevron"><svg viewBox="0 0 10 6"><polyline points="1,1 5,5 9,1"/></svg></span>
+      </summary>
+      <div class="faq-body">
+        <p>Long-press any file or archive and tap <strong>Share</strong> to open the iOS share sheet. You can send it via AirDrop, Messages, Mail, Files, or any other app on your device.</p>
+        <p>In multi-select mode, select several items and tap the <strong>Share</strong> button in the bottom bar to share them all at once.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>
+        How do I delete files?
+        <span class="chevron"><svg viewBox="0 0 10 6"><polyline points="1,1 5,5 9,1"/></svg></span>
+      </summary>
+      <div class="faq-body">
+        <p>Long-press a file and tap <strong>Delete</strong>. You'll be asked to confirm before anything is removed. To delete multiple files, use <strong>Select</strong> mode, pick your items, and tap <strong>Delete</strong> in the bottom action bar.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>
+        Does Uzip collect any of my data?
+        <span class="chevron"><svg viewBox="0 0 10 6"><polyline points="1,1 5,5 9,1"/></svg></span>
+      </summary>
+      <div class="faq-body">
+        <p>No. Uzip does not collect, store, or transmit any personal data. Your files never leave your device. There is no account, no tracking, and no analytics.</p>
+        <p>Read our full <a href="https://YOUR_USERNAME.github.io/uzip-privacy">Privacy Policy</a> for details.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>
+        Is Uzip really free? Are there any subscriptions or ads?
+        <span class="chevron"><svg viewBox="0 0 10 6"><polyline points="1,1 5,5 9,1"/></svg></span>
+      </summary>
+      <div class="faq-body">
+        <p>Completely free. No subscriptions, no ads, no in-app purchases, and no hidden costs. Ever.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>
+        Which iPhone and iOS versions are supported?
+        <span class="chevron"><svg viewBox="0 0 10 6"><polyline points="1,1 5,5 9,1"/></svg></span>
+      </summary>
+      <div class="faq-body">
+        <p>Uzip requires <strong>iOS 16</strong> or later. It is optimised for iPhone and works on all screen sizes.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>
+        I granted a permission by mistake. How do I revoke it?
+        <span class="chevron"><svg viewBox="0 0 10 6"><polyline points="1,1 5,5 9,1"/></svg></span>
+      </summary>
+      <div class="faq-body">
+        <p>Open the iOS <strong>Settings</strong> app, scroll down to <strong>Uzip</strong>, and toggle off any permission you'd like to remove (Photos, Camera, etc.).</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>
+        Something isn't working. What should I do?
+        <span class="chevron"><svg viewBox="0 0 10 6"><polyline points="1,1 5,5 9,1"/></svg></span>
+      </summary>
+      <div class="faq-body">
+        <p>Try the following steps first:</p>
+        <ul>
+          <li>Force-quit Uzip and reopen it</li>
+          <li>Make sure you're on the latest version (App Store → Updates)</li>
+          <li>Restart your iPhone</li>
+        </ul>
+        <p>If the problem persists, please email us at <a href="mailto:support@dotspdf.com">support@dotspdf.com</a> and describe what happened. A screenshot or screen recording helps us fix it faster.</p>
+      </div>
+    </details>
+
+  </div>
+
+</main>
+
+<footer>
+  <strong>Uzip.</strong> &mdash; Support &mdash; © 2026 AdinHa<br>
+  <span style="opacity:0.6;">Questions? <a href="mailto:support@dotspdf.com" style="color:var(--muted);">support@dotspdf.com</a></span>
+</footer>
+
+</body>
+</html>
